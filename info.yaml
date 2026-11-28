@@ -1,0 +1,57 @@
+# Tiny Tapeout project information
+project:
+  title:        "Viterbi Decoder with Convolutional Encoder (K=3, rate 1/2)"      # Project title
+  author:       "Nandan M Shekar, Manish Shuban, Manik Thapa, Dr. Eleena Mohapatra, Shylashree N, RV College of Engineering"
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Rate-1/2 K=3 (7,5) convolutional encoder + hard-decision Viterbi decoder with built-in channel-error injector"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_rvce_viterbi_k3"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "viterbi_k3.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "DIN (data bit to encoder)"
+  ui[1]: "RX0 (received symbol bit c0)"
+  ui[2]: "RX1 (received symbol bit c1)"
+  ui[3]: "EN (pulse = one trellis step)"
+  ui[4]: "LOOP (1 = decoder fed by encoder)"
+  ui[5]: "ERR0 (flip symbol bit c0)"
+  ui[6]: "ERR1 (flip symbol bit c1)"
+  ui[7]: "TERM (1 = read state 0)"
+
+  # Outputs
+  uo[0]: "DEC_BIT (decoded bit)"
+  uo[1]: "DEC_VALID (12 steps consumed)"
+  uo[2]: "ENC_C0 (last coded bit c0)"
+  uo[3]: "ENC_C1 (last coded bit c1)"
+  uo[4]: "ERR_NOW (error seen this step)"
+  uo[5]: "ERR_CNT[0]"
+  uo[6]: "ERR_CNT[1]"
+  uo[7]: "ERR_CNT[2]"
+
+  # Bidirectional pins
+  uio[0]: "BEST_STATE[0] (out)"
+  uio[1]: "BEST_STATE[1] (out)"
+  uio[2]: "ENC_STATE[0] (out)"
+  uio[3]: "ENC_STATE[1] (out)"
+  uio[4]: "ERR_SAT (out) counter saturated"
+  uio[5]: "CLR (in) synchronous clear"
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
